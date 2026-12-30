@@ -16,7 +16,7 @@ Many business decisions are the same question asked over and over: is this lead 
 
 **My role:** I set the question and the rules, directed Claude Code to build the benchmark, and checked the results. The code is AI-written.
 
-**Limits:** the "right" answers come from an earlier triage done by Claude agents using a written rubric, and only 29 of the 290 were rechecked in a second pass. Accuracy here mostly means agreement with that triage, which may favor Claude. The source data names real businesses, so it isn't included and the results can't be reproduced from this repo alone.
+**Limits:** the "right" answers come from an earlier triage done by Claude agents using a written rubric, and Claude also did the second pass that rechecked 29 of the 290. No person checked the answer key. Accuracy here mostly means agreement with that triage, which may favor Claude. The source data names real businesses, so it isn't included and the results can't be reproduced from this repo alone.
 
 [Plain-English write-up](https://fosterwerks.com/work/triage-benchmark)
 
@@ -41,7 +41,7 @@ literally, sending thin one-person and defunct entities to B. v2 scopes that rul
 and asks for a concrete sign of paid staff or revenue before B. It also adds a rule in code: a B with
 a low funding score drops to Jev's best lower tier. Both changed together. Tuned on dev only.
 
-Caveats: 203 test items (about 20 hand-checked), so differences of a couple of points are noise.
+Caveats: 203 test items (about 20 rechecked by Claude, none by a person), so differences of a couple of points are noise.
 Cost and latency gaps are large enough to hold. Whole study cost under $1 in API calls.
 
 ## Setup
@@ -68,7 +68,8 @@ records cost and latency per item; reruns skip finished items.
 ## Method
 
 - **Task:** from the evidence gathered for an entity, predict its tier and whether it's worth contacting (A or B).
-- **Labels:** the triage tiers after the calibration pass. Accuracy on the 29 hand-checked items is reported separately.
+- **Labels:** the triage tiers after the calibration pass. Claude agents did both the triage and that pass, which
+  rechecked 29 items. Accuracy on those items is reported separately.
 - **No leakage:** the triage rationale, confidence and notes are excluded from the inputs.
 - **Split:** stratified by tier, 30% dev for prompt work, 70% test for the headline numbers. Seed 7.
 - **Cascade:** simulated from saved runs, so every threshold is compared at no extra cost.

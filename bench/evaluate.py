@@ -97,7 +97,7 @@ def fmt(v, kind):
 
 
 COLUMNS = [("accuracy", "Accuracy", "pct"), ("macro_f1", "Macro F1", "num"), ("contact_precision", "Contact precision", "pct"),
-           ("contact_recall", "Contact recall", "pct"), ("calibrated_accuracy", "Hand-checked accuracy", "pct"),
+           ("contact_recall", "Contact recall", "pct"), ("calibrated_accuracy", "Rechecked-item accuracy", "pct"),
            ("ece", "Calibration error", "num"), ("cost_per_1k", "Cost / 1k items", "usd"),
            ("p50_ms", "p50 ms", "ms"), ("p95_ms", "p95 ms", "ms")]
 

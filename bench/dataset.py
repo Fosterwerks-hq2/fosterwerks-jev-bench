@@ -70,7 +70,7 @@ def main():
     print(f"{len(items)} items -> {DATA / 'dataset.jsonl'}")
     for split in ("dev", "test"):
         print(f"  {split}: " + ", ".join(f"{t}={counts[split][t]}" for t in TIERS))
-    print(f"  calibrated (hand-checked) items: {sum(it['calibrated'] for it in items)}")
+    print(f"  calibrated (rechecked by Claude) items: {sum(it['calibrated'] for it in items)}")
 
 
 def load(split: str | None = None) -> list[dict]:
