@@ -1,8 +1,26 @@
-# Fast decisions, careful escalation
+# Fast model first, Claude for the hard ones
 
-Can a fast, typed classifier (TypeSafe's **Jev**) make most prospect-triage decisions at a fraction
-of an LLM's cost, and hand only the uncertain ones to Claude? This measures it on real data: the
-a real prospect triage of Detroit small businesses (290 entities, tiers A/B/C/D/X, 29 hand-checked verdicts).
+**Sending only the uncertain cases to Claude kept 94% of its accuracy at about a third of the cost.**
+
+Many business decisions are the same question asked over and over: is this lead worth a call? Asking a large model every time is accurate but slower and more expensive. This benchmark lets a small, fast classifier (TypeSafe's Jev) answer first and passes a case to Claude only when Jev is unsure. It uses 290 real prospect decisions about Detroit organizations, with 203 held back for the final test.
+
+| | Accuracy | Cost per 1,000 | Median time |
+|---|---|---|---|
+| Jev alone | 69.5% | $0.04 | 0.2 s |
+| **Jev first, then Claude when unsure** | **75.9%** | **$0.86** | **0.3 s** |
+| Claude Opus 5.5 alone | 80.3% | $2.55 | 2.1 s |
+
+**What I'd do with this:** use the two-step setup when volume is high or someone is waiting for the answer. For a one-time list, use Claude alone, because the savings are too small to justify building anything.
+
+**What surprised me:** the rules mattered more than the handoff. Rewording one instruction and adding a simple funding check in code raised Jev from 57.6% to 69.5%. Adding Claude raised it to 75.9%.
+
+**My role:** I set the question and the rules, directed Claude Code to build the benchmark, and checked the results. The code is AI-written.
+
+**Limits:** the "right" answers come from an earlier triage done by Claude agents using a written rubric, and only 29 of the 290 were rechecked in a second pass. Accuracy here mostly means agreement with that triage, which may favor Claude. The source data names real businesses, so it isn't included and the results can't be reproduced from this repo alone.
+
+[Plain-English write-up](https://fosterwerks.com/work/triage-benchmark)
+
+Full results and method follow.
 
 ## Results (test split, 203 items)
 
@@ -20,7 +38,8 @@ sends 32% of items to Claude and keeps 94% of Claude's accuracy at a third of th
 
 What moved Jev from 57.6% to 69.5%: v1 said "when the evidence is thin, choose B", and Jev read it
 literally, sending thin one-person and defunct entities to B. v2 scopes that rule to A versus B
-and asks for a concrete sign of paid staff or revenue before B. Tuned on dev only.
+and asks for a concrete sign of paid staff or revenue before B. It also adds a rule in code: a B with
+a low funding score drops to Jev's best lower tier. Both changed together. Tuned on dev only.
 
 Caveats: 203 test items (about 20 hand-checked), so differences of a couple of points are noise.
 Cost and latency gaps are large enough to hold. Whole study cost under $1 in API calls.
