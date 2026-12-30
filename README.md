@@ -16,6 +16,8 @@ Many business decisions are the same question asked over and over: is this lead 
 
 **My role:** I set the question and the rules, directed Claude Code to build the benchmark, and checked the results. The code is AI-written.
 
+Built by [Evan Foster](https://github.com/evanenergy-dev), founder of [Fosterwerks](https://fosterwerks.com).
+
 **Limits:** the "right" answers come from an earlier triage done by Claude agents using a written rubric, and Claude also did the second pass that rechecked 29 of the 290. No person checked the answer key. Accuracy here mostly means agreement with that triage, which may favor Claude. The source data names real businesses, so it isn't included and the results can't be reproduced from this repo alone.
 
 [Plain-English write-up](https://fosterwerks.com/work/triage-benchmark)
